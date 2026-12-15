@@ -1,0 +1,69 @@
+/* Custom smooth scrollbar & selection */
+        ::selection {
+            background-color: #637b90;
+            color: #ffffff;
+        }
+        body {
+            background-color: #ffffff;
+            color: #222222;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom floating animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        /* Hide scrollbar for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Estilos encapsulados para la sección de la Esfera 3D */
+        #esferaCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: pan-y; /* Permite scroll vertical en móvil cuando no se arrastra un nodo */
+        }
+        #esferaCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* Acordeón suave de la guía de colores */
+        .esfera-accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .esfera-accordion-item.active .esfera-accordion-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .esfera-accordion-inner {
+            overflow: hidden;
+        }
+
+        /* Transiciones internas de la vista de detalle dentro de la sección */
+        .esfera-subvista {
+            transition: opacity 0.35s cubic-bezier(0.25, 1, 0.5, 1), transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .esfera-subvista-oculta {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+        .esfera-subvista-activa {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }

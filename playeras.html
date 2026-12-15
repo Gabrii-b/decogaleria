@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playeras | Arte, Cultura, Cine y Música - Decogalería</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index2-css.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cloud: '#e9dfc7',
+                        cloudLight: '#f9f6f0',
+                        bluestone: '#637b90',
+                        bluestoneDark: '#4a5e70',
+                        charcoal: '#222222',
+                        offerGold: '#c5b358'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-page-category="playeras" class="antialiased selection:bg-[#637b90] selection:text-white bg-white text-[#222222]">
+ 
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#222222] text-[#e9dfc7] text-xs py-2 px-4 text-center tracking-widest uppercase font-medium">
+        <span> ENVÍO GRATIS EN COMPRAS MAYORES A $500 MXN | PLAYERAS 100% ALGODÓN PEINADO CON ARTE DE ALTA DEFINICIÓN</span>
+    </div>
+
+    <!-- Header & Navigation (Espacialmente idéntico al diseño de tu compañera) -->
+    <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-[#222222] p-2 focus:outline-none" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="index2.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-[#e9dfc7]/40 border border-[#637b90]/20">
+                    <!-- logo -->
+                    <img src="imgs/logo azul.png" alt="Logo Decogalería" class="w-full h-full object-contain p-1" onerror="this.onerror=null; this.src='https://placehold.co/100x100/637b90/e9dfc7?text=Aura';">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-[#222222]">Decogalería</span>
+                    <span class="text-[8px] uppercase tracking-[0.3em] text-[#637b90] font-semibold -mt-1">Arte & Decoración</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation (Mantiene exactamente space-x-7 y los mismos items de tu compañera) -->
+            <nav class="hidden lg:flex items-center space-x-7 text-xs font-semibold tracking-wider uppercase text-[#222222]">
+                
+                <!-- Dropdown: Decoración Personalizada -->
+                <div class="relative group py-4">
+                    <button class="flex items-center gap-1.5 hover:text-[#637b90] transition-colors">
+                        <span>Decoración personalizada</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-300 group-hover:rotate-180 text-[#637b90]"></i>
+                    </button>
+                    <!-- Submenu con links reales y Sobre Nosotros donde lo puso tu compañera -->
+                    <div class="absolute top-full left-0 w-64 bg-white border border-gray-100 rounded-2xl shadow-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 normal-case tracking-normal">
+                        <a href="canvas.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Canvas Personalizado</a>
+                        <a href="acrilicos.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Acrílicos Neón</a>
+                        <a href="enmarcados.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Cuadros con Marco de Madera</a>
+                        <a href="playeras.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Playeras Artísticas</a>
+                        <a href="sobre nosotros.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Sobre Nosotros</a>
+                    </div>
+                </div>
+
+                <!-- LINKS PRINCIPALES DEL MENÚ -->
+                <a href="galeria.html" class="hover:text-[#637b90] transition-colors">Más vendidos</a>
+                <a href="canvas.html" class="hover:text-[#637b90] transition-colors">Canvas</a>
+                <a href="enmarcados.html" class="hover:text-[#637b90] transition-colors">Cuadros enmarcados</a>
+                <a href="acrilicos.html" class="hover:text-[#637b90] transition-colors">Acrílicos luz neón</a>
+                <a href="playeras.html" class="hover:text-[#637b90] transition-colors">Playeras</a>
+                <a href="wallpaper.html" class="hover:text-[#637b90] transition-colors">Wallpaper</a>
+                <a href="fotomurales.html" class="hover:text-[#637b90] transition-colors">Fotomurales</a>
+            </nav>
+
+            <!-- Action Icons -->
+            <div class="flex items-center space-x-3 text-[#222222]">
+                <button id="search-toggle-btn" onclick="toggleSearch()" class="hover:text-[#637b90] p-2 transition-colors" aria-label="Buscar productos">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+                <button onclick="alert('Lista de deseos vacía')" class="hover:text-[#637b90] p-2 transition-colors hidden sm:block" aria-label="Favoritos">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                </button>
+                <button onclick="openCartDrawer()" class="relative hover:text-[#637b90] p-2 transition-colors" aria-label="Carrito">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute top-1 right-1 w-4 h-4 bg-[#637b90] text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar Drawer -->
+        <div id="search-container" class="hidden bg-white border-t border-gray-100 px-4 py-4 shadow-md transition-all duration-300">
+            <div class="max-w-3xl mx-auto flex items-center bg-[#f9f6f0] rounded-full border border-gray-200 px-4 py-2">
+                <i class="fa-solid fa-magnifying-glass text-[#637b90] mr-3"></i>
+                <input type="text" id="product-search-input" oninput="if(typeof searchProductsByText === 'function') searchProductsByText(this.value)" placeholder="Busca por arte, cultura, cine o música..." class="w-full bg-transparent text-sm focus:outline-none text-[#222222]">
+                <button onclick="toggleSearch()" class="text-xs font-bold text-[#637b90] uppercase hover:text-[#222222] px-3 py-1">Cerrar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         1. ENCABEZADO + BOTÓN DEL CUESTIONARIO ORIENTADOR
+         ========================================================================= -->
+    <section class="bg-[#f9f6f0] py-10 lg:py-14 border-b border-gray-200 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="inline-block bg-[#637b90] text-white text-[10px] uppercase tracking-[0.25em] px-3.5 py-1 rounded-full font-bold mb-3">
+                ARTE · CULTURA · CINE · MÚSICA
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#222222] tracking-tight">
+              PLAYERAS
+            </h1>
+            <p class="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto mt-3 leading-relaxed">
+                Unificamos nuestras colecciones de <strong>Playeras de Arte, Cultura, Cine y Música</strong> en un solo lugar. Explora visualmente las categorías abajo o deja que nuestro test te recomiende tu prenda ideal.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <button onclick="openQuizModal()" class="bg-[#222222] hover:bg-[#637b90] text-white text-xs uppercase tracking-widest font-semibold px-7 py-3.5 rounded-full shadow-md transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-compass text-[#e9dfc7] text-sm"></i> Hacer Cuestionario: ¿Qué Playera va conmigo?
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         2. NAVEGADOR VISUAL INTEGRADO (LAS CATEGORÍAS EN PESTAÑAS INTERACTIVAS)
+         ========================================================================= -->
+    <section class="py-8 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Pestañas para alternar entre las tiras -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-2 bg-[#f9f6f0] p-1.5 rounded-full border border-gray-200">
+                    <button onclick="switchCollectionTab('clasicos')" id="tab-clasicos" class="col-tab-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#222222] text-white transition-all">
+                        1. Colecciones Playeras (Arte, Cultura, Cine y Música)
+                    </button>
+                </div>
+                <button onclick="filterProducts('all', 'Mostrando todas las Playeras')" class="text-xs font-semibold text-[#637b90] hover:underline">
+                    Ver todo el catálogo completo
+                </button>
+            </div>
+
+            <!-- TIRA 1: LAS 4 CATEGORÍAS DE PLAYERAS -->
+            <div id="strip-clasicos" class="collection-strip grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div onclick="filterProducts('arte', 'Playeras: Playeras de Arte')" class="relative h-44 rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="imgs/Mas Vendidos/3.png" onerror="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400&h=500&fit=crop'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-3.5">
+                        <span class="text-white font-bold text-sm leading-tight">Playeras<br>de Arte</span>
+                    </div>
+                </div>
+                <div onclick="filterProducts('cultura', 'Playeras: Playeras Cultura')" class="relative h-44 rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="imgs/Mas Vendidos/9.png" onerror="this.src='https://images.unsplash.com/photo-1508615039623-a25605d2b022?w=400&h=500&fit=crop'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-3.5">
+                        <span class="text-white font-bold text-sm leading-tight">Playeras<br>Cultura</span>
+                    </div>
+                </div>
+                <div onclick="filterProducts('cine', 'Playeras: Playeras Cine')" class="relative h-44 rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=500&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-3.5">
+                        <span class="text-white font-bold text-sm leading-tight">Playeras<br>Cine</span>
+                    </div>
+                </div>
+                <div onclick="filterProducts('musica', 'Playeras: Playeras Música')" class="relative h-44 rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=500&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-3.5">
+                        <span class="text-white font-bold text-sm leading-tight">Playeras<br>Música</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         3. BARRA DE FILTRO POR INTENCIÓN
+         ========================================================================= -->
+    <section class="py-4 bg-[#f9f6f0] border-b border-gray-200 sticky top-20 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mr-1">Por Intención:</span>
+                <button onclick="filterProducts('all', 'Todas las Playeras')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#222222] text-white">Todos</button>
+                <button onclick="filterProducts('intent-paz', 'Intención: Paz, Armonía y Arte Oriental')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#222222] hover:bg-[#637b90] hover:text-white border border-gray-200 transition-all">Paz & Zen</button>
+                <button onclick="filterProducts('intent-misterio', 'Intención: Misterio, Goya y Arte Clásico')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#222222] hover:bg-[#637b90] hover:text-white border border-gray-200 transition-all">Misterio & Clásicos</button>
+                <button onclick="filterProducts('intent-equilibrio', 'Intención: Equilibrio y Arte de Museo')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#222222] hover:bg-[#637b90] hover:text-white border border-gray-200 transition-all">Equilibrio & Arte</button>
+                <button onclick="filterProducts('intent-expresion', 'Intención: Identidad, Historia y Cultura')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#222222] hover:bg-[#637b90] hover:text-white border border-gray-200 transition-all">Cultura & Raíces</button>
+                <button onclick="filterProducts('intent-vanguardia', 'Intención: Cine de Culto y Música')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#222222] hover:bg-[#637b90] hover:text-white border border-gray-200 transition-all">Cine & Música</button>
+            </div>
+            <div id="active-filter-label" class="text-xs font-bold text-[#637b90]">
+                Mostrando todas las Playeras
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. CATÁLOGO UNIFICADO DE PRODUCTOS
+         ========================================================================= -->
+    <section id="catalogo-grid" class="py-12 bg-white min-h-[500px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Aquí JavaScript dibuja automáticamente los productos de script-index2.js -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14"></div>
+
+            <!-- Mensaje cuando un filtro aún no tiene productos -->
+            <div id="no-products" class="hidden text-center py-16">
+                <p class="text-sm text-gray-500">No encontramos piezas en esta subcategoría.</p>
+                <button onclick="filterProducts('all', 'Mostrando toda la colección')" class="mt-4 bg-[#222222] text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase">Ver todas las piezas</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         MODAL DEL CUESTIONARIO DE 3 PREGUNTAS
+         ========================================================================= -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-gray-100 p-6 sm:p-10 relative">
+            <button onclick="closeQuizModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#f9f6f0] text-[#222222] flex items-center justify-center hover:bg-gray-200">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Paso 1 -->
+            <div id="quiz-step-1" class="quiz-step space-y-5">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#637b90]">Paso 1 de 3 · Tu Pasión</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#222222]">¿Qué estilo te gustaría llevar en tu playera hoy?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="nextQuizStep(1, 'arte')" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <span class="text-lg"></span>
+                        <p class="font-bold text-sm mt-1">Pinturas clásicas y grandes maestros</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Playeras de Arte (Goya, Klimt, Hokusai)</p>
+                    </button>
+                    <button onclick="nextQuizStep(1, 'cultura')" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <span class="text-lg"></span>
+                        <p class="font-bold text-sm mt-1">Historia, grabados y simbolismo</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Playeras Cultura</p>
+                    </button>
+                    <button onclick="nextQuizStep(1, 'cine')" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <span class="text-lg"></span>
+                        <p class="font-bold text-sm mt-1">Séptimo arte y películas de culto</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Playeras Cine</p>
+                    </button>
+                    <button onclick="nextQuizStep(1, 'musica')" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <span class="text-lg"></span>
+                        <p class="font-bold text-sm mt-1">Bandas icónicas y portadas de álbumes</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Playeras Música</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div id="quiz-step-2" class="quiz-step hidden space-y-5">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#637b90]">Paso 2 de 3 · Estilo visual</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#222222]">¿Qué tonos predominan en tu forma de vestir?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="nextQuizStep(2)" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <p class="font-bold text-sm">Tonos oscuros (Negro y Azul Marino)</p>
+                        <p class="text-xs text-gray-500 mt-1">Resalta obras de arte dramáticas y rock</p>
+                    </button>
+                    <button onclick="nextQuizStep(2)" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <p class="font-bold text-sm">Tonos claros y neutros (Blanco y Arena)</p>
+                        <p class="text-xs text-gray-500 mt-1">Ideal para grabados culturales y pósters de cine retro</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div id="quiz-step-3" class="quiz-step hidden space-y-5">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#637b90]">Paso 3 de 3 · El toque final</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#222222]">¿Cómo te gusta llevar tu playera?</h3>
+                <div class="grid grid-cols-1 gap-3 pt-2">
+                    <button onclick="finishQuiz()" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <p class="font-bold text-sm">Corte clásico a mi medida para uso diario</p>
+                    </button>
+                    <button onclick="finishQuiz()" class="p-4 rounded-2xl border border-gray-200 hover:border-[#637b90] hover:bg-[#f9f6f0] text-left transition-all">
+                        <p class="font-bold text-sm">Corte holgado o para regalar a alguien especial</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Producto + Carrito Lateral -->
+    <div id="art-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl relative grid grid-cols-1 md:grid-cols-12">
+            <button onclick="closeArtModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white text-[#222222] flex items-center justify-center hover:bg-gray-100 shadow-sm">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="md:col-span-6 bg-[#f9f6f0] p-6 flex items-center justify-center">
+                <img id="modal-art-img" src="" alt="" class="w-full aspect-square object-cover rounded-lg shadow-md">
+            </div>
+            <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div>
+                    <span class="bg-[#c5b358] text-white text-[10px] uppercase tracking-wider px-2.5 py-0.5 font-medium">OFERTA</span>
+                    <h2 id="modal-art-title" class="font-serif text-2xl font-bold text-[#222222] mt-2"></h2>
+                    <div class="flex items-center gap-3 mt-2">
+                        <span id="modal-art-price" class="text-xl font-bold text-[#222222]"></span>
+                        <span id="modal-art-oldprice" class="text-sm line-through text-gray-400"></span>
+                    </div>
+                    <p id="modal-art-desc" class="text-xs text-gray-600 mt-3 leading-relaxed bg-[#f9f6f0] p-3 rounded-xl"></p>
+                    <div class="mt-4">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Talla:</label>
+                        <select id="modal-size" onchange="updateModalPriceBySize()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                            <option value="0" data-label="Talla CH">Talla CH (Chica)</option>
+                            <option value="0" data-label="Talla M">Talla M (Mediana)</option>
+                            <option value="0" data-label="Talla G">Talla G (Grande)</option>
+                            <option value="50" data-label="Talla XG">Talla XG (+ $50.00)</option>
+                        </select>
+                    </div>
+                    <div class="mt-3">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Color de Prenda:</label>
+                        <select id="modal-frame" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                            <option value="Negro">Negro</option>
+                            <option value="Blanco">Blanco</option>
+                            <option value="Arena / Beige">Arena / Beige</option>
+                            <option value="Azul Marino">Azul Marino</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="addCurrentModalToCart()" class="w-full bg-[#637b90] hover:bg-[#4a5e70] text-white font-medium py-3.5 text-sm">
+                    Agregar al carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer del Carrito de Compras -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-black/40 hidden justify-end">
+        <div class="bg-white w-full max-w-[400px] h-full shadow-2xl flex flex-col justify-between">
+            <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="text-sm font-semibold tracking-[0.15em] uppercase text-[#222222]">CARRITO DE COMPRAS</h2>
+                <button onclick="closeCartDrawer()" class="text-[#222222] hover:text-gray-500 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cart-items-list" class="p-6 flex-1 overflow-y-auto divide-y divide-gray-100"></div>
+            <div class="p-6 border-t border-gray-200 bg-white space-y-4">
+                <div class="flex items-baseline justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-[#222222]">COSTO SIN IMPUESTOS</span>
+                    <span id="cart-subtotal-display" class="text-2xl font-bold text-[#222222]">$ 0.00</span>
+                </div>
+                <p class="text-[11px] text-gray-500">Antes de los impuestos y gastos de envío.</p>
+                <button onclick="alert('¡Pedido listo para procesar!')" class="w-full bg-[#6384a2] hover:bg-[#4a5e70] text-white py-3.5 text-sm">Pagar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#222222] text-white pt-16 pb-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-[#e9dfc7] text-[#222222] flex items-center justify-center font-serif font-bold text-base">
+                            D
+                        </div>
+                        <span class="font-serif text-xl font-bold tracking-wider">DECOGALERÍA</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Curamos, producimos y desarrollamos propuestas que combinan diseño, tendencia y sensibilidad artística.
+                    </p>
+                    <div class="space-y-2 text-xs text-gray-300 pt-2">
+                        <p><i class="fa-solid fa-phone text-[#637b90] mr-2"></i>+52 55 8869 5782</p>
+                        <p><i class="fa-solid fa-envelope text-[#637b90] mr-2"></i>decogaleria.ml@gmail.com</p>
+                        <p><i class="fa-solid fa-location-dot text-[#637b90] mr-2"></i>Sur 110, #63 Álvaro Obregón CP 01150, CDMX</p>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Navegación</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-medium">
+                        <li><a href="canvas.html" class="hover:text-white transition-colors">Canvas</a></li>
+                        <li><a href="enmarcados.html" class="hover:text-white transition-colors">Cuadros Enmarcados</a></li>
+                        <li><a href="acrilicos.html" class="hover:text-white transition-colors">Acrílicos Neón</a></li>
+                        <li><a href="playeras.html" class="hover:text-white transition-colors">Playeras</a></li>
+                        <li><a href="wallpaper.html" class="hover:text-white transition-colors">Wallpaper & Fotomurales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Legal</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-medium">
+                        <li><a href="#" onclick="showToast('Aviso de privacidad')" class="hover:text-white transition-colors">Aviso de Privacidad</a></li>
+                        <li><a href="#" onclick="showToast('Términos de servicio')" class="hover:text-white transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" onclick="showToast('Información legal')" class="hover:text-white transition-colors">Legal</a></li>
+                        <li><a href="#" onclick="showToast('Política de devolución')" class="hover:text-white transition-colors">Política de Devolución</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Newsletter</h4>
+                    <p class="text-xs text-gray-400">Recibe novedades de lanzamientos y promociones exclusivas.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-2">
+                        <input type="email" id="newsletter-email" required placeholder="Tu correo electrónico..." class="w-full bg-[#111111] border border-gray-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#637b90]">
+                        <button type="submit" class="w-full bg-[#637b90] hover:bg-[#4a5e70] text-white text-xs uppercase font-bold py-2.5 rounded-xl transition-all">
+                            Suscribirme
+                        </button>
+                    </form>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-instagram text-xs"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-tiktok text-xs"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-youtube text-xs"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-gray-800 text-center text-[11px] text-gray-500">
+                <p>&copy; 2026 Decogalería. Todos los derechos reservados. Diseñado para elevar espacios con arte y estilo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script-index2.js"></script>
+</body>
+</html>

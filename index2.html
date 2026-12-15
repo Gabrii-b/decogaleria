@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decogalería | Arte & Decoración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cloud: '#e9dfc7',
+                        cloudLight: '#f9f6f0',
+                        bluestone: '#637b90',
+                        bluestoneDark: '#4a5e70',
+                        charcoal: '#222222'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scrollbar & selection */
+        ::selection {
+            background-color: #637b90;
+            color: #ffffff;
+        }
+        body {
+            background-color: #ffffff;
+            color: #222222;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom floating animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        /* Hide scrollbar for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Estilos encapsulados para la sección de la Esfera 3D */
+        #esferaCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: pan-y; /* Permite scroll vertical en móvil cuando no se arrastra un nodo */
+        }
+        #esferaCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* Acordeón suave de la guía de colores */
+        .esfera-accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .esfera-accordion-item.active .esfera-accordion-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .esfera-accordion-inner {
+            overflow: hidden;
+        }
+
+        /* Transiciones internas de la vista de detalle dentro de la sección */
+        .esfera-subvista {
+            transition: opacity 0.35s cubic-bezier(0.25, 1, 0.5, 1), transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .esfera-subvista-oculta {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+        .esfera-subvista-activa {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#637b90] selection:text-white">
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#222222] text-[#e9dfc7] text-xs py-2 px-4 text-center tracking-widest uppercase font-medium">
+        <span>✨ Envío gratis a todo México en pedidos superiores a $500 MXN | Diseña tu espacio con propósito</span>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-[#222222] p-2 focus:outline-none" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="index2.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-[#e9dfc7]/40 border border-[#637b90]/20">
+                    <!-- logo -->
+                    <img src="imgs/logo azul.png" alt="Logo Decogalería" class="w-full h-full object-contain p-1" onerror="this.onerror=null; this.src='https://placehold.co/100x100/637b90/e9dfc7?text=Aura';">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-[#222222]">Decogalería</span>
+                    <span class="text-[8px] uppercase tracking-[0.3em] text-[#637b90] font-semibold -mt-1">Arte & Decoración</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation (Mantiene exactamente space-x-7 y los mismos items de tu compañera) -->
+            <nav class="hidden lg:flex items-center space-x-7 text-xs font-semibold tracking-wider uppercase text-[#222222]">
+                
+                <!-- Dropdown: Decoración Personalizada -->
+                <div class="relative group py-4">
+                    <button class="flex items-center gap-1.5 hover:text-[#637b90] transition-colors">
+                        <span>Decoración personalizada</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-300 group-hover:rotate-180 text-[#637b90]"></i>
+                    </button>
+                    <!-- Submenu con links reales y Sobre Nosotros donde lo puso tu compañera -->
+<div class="absolute top-full left-0 w-64 bg-white border border-gray-100 rounded-2xl shadow-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 normal-case tracking-normal z-50">                        <a href="canvas.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Canvas Personalizado</a>
+                        <a href="acrilicos.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Acrílicos Neón</a>
+                        <a href="enmarcados.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Cuadros con Marco de Madera</a>
+                        <a href="playeras.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Playeras Artísticas</a>
+                        <a href="sobre nosotros.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Sobre Nosotros</a>
+                        <a href="Reciclaje.html"
+   class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">
+   Compromiso Ambiental
+</a>
+                    </div>
+                </div>
+
+                <!-- LINKS PRINCIPALES DEL MENÚ -->
+                <a href="galeria.html" class="hover:text-[#637b90] transition-colors">Más vendidos</a>
+                <a href="canvas.html" class="hover:text-[#637b90] transition-colors">Canvas</a>
+                <a href="enmarcados.html" class="hover:text-[#637b90] transition-colors">Cuadros enmarcados</a>
+                <a href="acrilicos.html" class="hover:text-[#637b90] transition-colors">Acrílicos luz neón</a>
+                <a href="playeras.html" class="hover:text-[#637b90] transition-colors">Playeras</a>
+                <a href="wallpaper.html" class="hover:text-[#637b90] transition-colors">Wallpaper</a>
+                <a href="fotomurales.html" class="hover:text-[#637b90] transition-colors">Fotomurales</a>
+                <a href="Reciclaje.html"
+   class="hover:text-[#637b90] transition-colors">
+   Compromiso ambiental
+</a>
+
+            <!-- Action Icons -->
+            <div class="flex items-center space-x-3 text-[#222222]">
+                <button id="search-toggle-btn" onclick="toggleSearch()" class="hover:text-[#637b90] p-2 transition-colors" aria-label="Buscar productos">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+                <button onclick="showToast('Lista de deseos guardada')" class="hover:text-[#637b90] p-2 transition-colors hidden sm:block" aria-label="Favoritos">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                </button>
+                <button onclick="openCartDrawer()" class="relative hover:text-[#637b90] p-2 transition-colors" aria-label="Carrito">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute top-1 right-1 w-4 h-4 bg-[#637b90] text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar Drawer -->
+        <div id="search-container" class="hidden bg-white border-t border-gray-100 px-4 py-4 shadow-md transition-all duration-300">
+            <div class="max-w-3xl mx-auto flex items-center bg-[#f9f6f0] rounded-full border border-gray-200 px-4 py-2">
+                <i class="fa-solid fa-magnifying-glass text-[#637b90] mr-3"></i>
+                <input type="text" id="product-search-input" oninput="searchProductsByText(this.value)" placeholder="Busca por arte, estilo, técnica o producto..." class="w-full bg-transparent text-sm focus:outline-none text-[#222222]">
+                <button onclick="toggleSearch()" class="text-xs font-bold text-[#637b90] uppercase hover:text-[#222222] px-3 py-1">Cerrar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="absolute left-0 top-0 bottom-0 w-4/5 max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
+                    <span class="font-serif text-2xl font-bold text-[#222222]">Decogalería</span>
+                    <button onclick="toggleMobileMenu()" class="text-[#222222] p-2 text-xl" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="flex flex-col space-y-4 text-xs font-semibold uppercase tracking-wider text-[#222222]">
+                    <a href="#bestsellers" onclick="toggleMobileMenu();" class="py-2 hover:text-[#637b90]">Más vendidos</a>
+                    <a href="#esfera-cromatica" onclick="toggleMobileMenu();" class="py-2 text-[#637b90]">Guía Cromática 3D</a>
+                    <a href="#galeria" onclick="toggleMobileMenu(); filterCategory('canvas')" class="py-2 hover:text-[#637b90]">Canvas</a>
+                    <a href="#galeria" onclick="toggleMobileMenu(); filterCategory('enmarcados')" class="py-2 hover:text-[#637b90]">Cuadros enmarcados</a>
+                    <a href="#galeria" onclick="toggleMobileMenu(); filterCategory('acrilicos')" class="py-2 hover:text-[#637b90]">Acrílicos luz neón</a>
+                    <a href="#galeria" onclick="toggleMobileMenu(); filterCategory('playeras')" class="py-2 hover:text-[#637b90]">Playeras</a>
+                    <a href="#galeria" onclick="toggleMobileMenu(); filterCategory('wallpaper')" class="py-2 hover:text-[#637b90]">Wallpaper</a>
+                    <a href="#galeria" onclick="toggleMobileMenu(); filterCategory('fotomurales')" class="py-2 hover:text-[#637b90]">Fotomurales</a>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-gray-100 text-center text-xs text-gray-500">
+                <p>Construyendo atmósferas con carácter.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Hero Carousel Banner -->
+    <section class="relative bg-[#f9f6f0] overflow-hidden py-12 lg:py-20 border-b border-gray-100">
+        <div class="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-[#e9dfc7]/60 blur-3xl pointer-events-none animate-float"></div>
+        <div class="absolute -bottom-20 -right-20 w-96 h-96 rounded-full bg-[#637b90]/15 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div id="hero-carousel" class="relative">
+                
+                <!-- Slide 1 -->
+                <div class="hero-slide grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-opacity duration-700">
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <span class="inline-block bg-[#637b90] text-white text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full font-semibold">
+                            Colección Dark Academia
+                        </span>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#222222] leading-tight">
+                            Arte para <br><span class="italic font-normal text-[#637b90]">almas antiguas, mentes curiosas</span> y amantes de la belleza melancólica.
+                        </h1>
+                        <p class="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0">
+                            Elegante, enigmática y profundamente artística, esta colección reúne tonos oscuros, referencias literarias, 
+                            elementos botánicos, retratos clásicos y detalles góticos que convierten cualquier espacio en un refugio de inspiración. 
+                            Aprovecha el 3x2 en todos los canvas y crea una decoración con personalidad.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#categories" class="w-full sm:w-auto bg-[#222222] hover:bg-[#637b90] text-white text-xs uppercase font-bold tracking-widest px-8 py-4 rounded-full shadow-md transition-all text-center">
+                                Compra aquí
+                            </a>
+                            <a href="#esfera-cromatica" class="w-full sm:w-auto border border-[#637b90] text-[#222222] hover:bg-[#e9dfc7]/50 text-xs uppercase font-bold tracking-widest px-7 py-4 rounded-full transition-all text-center">
+                                Explorar Paleta 3D
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden shadow-xl border-4 border-white group">
+                            <img src="imgs/promo1.png" alt="Decoración Decogalería" onerror="this.onerror=null; this.src='https://placehold.co/500x625/637b90/e9dfc7?text=Colecci%C3%B3n+Dark+Academia';" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-opacity duration-700">
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <span class="inline-block bg-[#637b90] text-white text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full font-semibold">
+                            Sets cuadros enmarcados
+                        </span>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#222222] leading-tight">
+                            En compras mayores a $1,200 MXN. <br><span class="italic font-normal text-[#637b90]">15% off</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0">
+                            Impresiones de alta fidelidad sobre lienzo de algodón con marcos de madera sustentables. Curaduría que combina diseño y sensibilidad artística para cada muro.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#galeria" onclick="filterCategory('canvas')" class="w-full sm:w-auto bg-[#637b90] hover:bg-[#222222] text-white text-xs uppercase font-bold tracking-widest px-8 py-4 rounded-full shadow-md transition-all text-center">
+                                EXPLORAR CANVAS
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden shadow-xl border-4 border-white group">
+                            <img src="imgs/promo2.png" alt="Canvas Decogalería" onerror="this.onerror=null; this.src='https://placehold.co/500x625/e9dfc7/222222?text=Sets+Enmarcados+15%25+OFF';" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center justify-center lg:justify-start gap-4 mt-8">
+                <button onclick="prevSlide()" class="w-9 h-9 rounded-full border border-gray-300 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all flex items-center justify-center" aria-label="Anterior">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <div class="flex gap-2" id="carousel-dots">
+                    <button onclick="goToSlide(0)" class="w-6 h-1.5 rounded-full bg-[#637b90] transition-all" aria-label="Slide 1"></button>
+                    <button onclick="goToSlide(1)" class="w-6 h-1.5 rounded-full bg-gray-300 transition-all" aria-label="Slide 2"></button>
+                </div>
+                <button onclick="nextSlide()" class="w-9 h-9 rounded-full border border-gray-300 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all flex items-center justify-center" aria-label="Siguiente">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Philosophy Section -->
+    <section class="py-16 bg-[#f4efe4]">
+        <div class="max-w-5xl mx-auto px-4 text-center space-y-6">
+            <span class="text-xs uppercase tracking-[0.3em] text-[#637b90] font-bold">Manifiesto Aura</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-[#2c3338] font-bold leading-snug">
+                "Curamos, producimos y desarrollamos propuestas que combinan diseño, tendencia y sensibilidad
+                artística."
+            </h2>
+            <p class="text-[#2c3338]/80 text-base sm:text-lg max-w-3xl mx-auto">
+                Acercamos el arte a la vida cotidiana de manera accesible y contemporánea. Entendemos que cada pieza
+                comunica, equilibra y da personalidad al espacio que habitas.
+            </p>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN INTEGRADA: ESFERA 3D INTERACTIVA -->
+    <section id="esfera-cromatica" class="py-16 lg:py-24 bg-[#e9dfc7] border-y border-[#d6c9ad] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado Editorial de Sección -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.28em] text-[#637b90] font-bold block mb-2">
+                        Curaduría Cromática Interactiva
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#222222] leading-tight">
+                        Topografía del Color en tus Espacios
+                    </h2>
+                </div>
+                <p class="text-sm text-[#4a5c6b] max-w-md leading-relaxed">
+                    Gira la esfera y haz clic sobre los <strong>nodos destacados</strong> o explora la guía lateral para descubrir la atmósfera emocional que cada pigmento aporta a tu hogar.
+                </p>
+            </div>
+
+            <!-- Contenedor Principal de la Experiencia (Relativo y Responsivo) -->
+            <div id="esferaExperienciaBox" class="relative rounded-3xl bg-[#f5efe0]/75 border border-[#d6c9ad] shadow-xl overflow-hidden transition-all duration-300">
+                
+                <!-- SUBVISTA 1: ESFERA 3D + GUÍA LATERAL DESPLEGABLE -->
+                <div id="esferaSubvistaPrincipal" class="esfera-subvista esfera-subvista-activa grid grid-cols-1 lg:grid-cols-12 min-h-[580px] lg:min-h-[620px]">
+                    
+                    <!-- Columna Izquierda/Central: Lienzo 3D Responsivo -->
+                    <div id="esferaCanvasWrapper" class="lg:col-span-7 relative min-h-[380px] sm:min-h-[440px] lg:min-h-[620px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#e9dfc7]/80 via-[#f2ead8]/60 to-[#e9dfc7]/90">
+                        <canvas id="esferaCanvas"></canvas>
+
+                        <!-- Tooltip flotante posicionado relativo al wrapper del canvas -->
+                        <div 
+                            id="nodoTooltip" 
+                            class="absolute z-20 pointer-events-none opacity-0 transition-opacity duration-150 px-3 py-1.5 rounded-full bg-[#222222]/90 text-[#f9f6f0] text-xs font-medium shadow-md backdrop-blur-sm -translate-x-1/2 -translate-y-full whitespace-nowrap"
+                            style="left: 0; top: 0;"
+                        ></div>
+
+                        <!-- Etiqueta de ayuda discreta en la esquina inferior del canvas -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto pointer-events-none flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f9f6f0]/85 backdrop-blur-sm border border-[#d6c9ad]/80 text-[11px] text-[#637b90] shadow-sm">
+                            <i class="fa-solid fa-hand-pointer text-[#637b90]"></i>
+                            <span>Arrastra para rotar • Clic en un punto de color para inspeccionar</span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Guía Lateral Desplegable (Acordeón) -->
+                    <aside 
+                        id="panelGuia"
+                        aria-label="Guía de colores"
+                        class="lg:col-span-5 bg-[#f9f6f0]/95 backdrop-blur-md border-t lg:border-t-0 lg:border-l border-[#d6c9ad] p-5 sm:p-7 flex flex-col justify-between"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-[#d6c9ad]/80">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#637b90] block">Guía de Atmósferas</span>
+                                    <h3 class="font-serif text-lg font-bold text-[#222222]">Pigmentos de Colección</h3>
+                                </div>
+                                <button 
+                                    id="btnResetEsfera" 
+                                    type="button"
+                                    class="text-xs font-semibold text-[#637b90] hover:text-[#222222] underline decoration-dotted underline-offset-4 hidden transition-opacity"
+                                    title="Mostrar todos los nodos por igual"
+                                >
+                                    Ver todos
+                                </button>
+                            </div>
+
+                            <!-- Lista de acordeones inyectada por JS -->
+                            <div id="guiaLista" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-[#d6c9ad]/60 flex items-center justify-between text-xs text-[#637b90]">
+                            <span>600 nodos en espiral áurea</span>
+                            <span class="font-medium text-[#222222]">4 familias cromáticas</span>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- SUBVISTA 2: PANTALLA DE DETALLE AMPLIADO (Dentro de la misma sección) -->
+                <div 
+                    id="esferaSubvistaDetalle" 
+                    aria-hidden="true"
+                    class="esfera-subvista esfera-subvista-oculta absolute inset-0 z-30 bg-[#f9f6f0] overflow-y-auto p-6 sm:p-10 lg:p-12"
+                >
+                    <div class="max-w-5xl mx-auto">
+                        <!-- Barra superior de navegación de regreso -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[#d6c9ad]">
+                            <button 
+                                id="btnVolverEsfera"
+                                type="button"
+                                class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#222222] hover:bg-[#637b90] text-white text-xs uppercase font-bold tracking-widest shadow-sm transition-all"
+                            >
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                                <span>Volver a la esfera</span>
+                            </button>
+
+                            <span id="detalleCodigoBadge" class="text-xs font-mono font-semibold px-3.5 py-1.5 rounded-full bg-[#e9dfc7]/60 border border-[#d6c9ad] text-[#222222]">
+                                HEX #000000
+                            </span>
+                        </div>
+
+                        <!-- Contenido dinámico de la ficha técnica y decorativa -->
+                        <div id="detalleContenido" class="space-y-8"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Category Cards Section -->
+    <section id="categories" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Category Card 1 -->
+                <div onclick="filterCategory('canvas')" class="relative h-64 rounded-xl overflow-hidden group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                    <img src="imgs/Caravaggio.png" alt="Caravaggio" onerror="this.onerror=null; this.src='https://placehold.co/500x600/3b322c/e9dfc7?text=Caravaggio';" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/20 transition-opacity group-hover:bg-black/30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <div class="bg-white/95 backdrop-blur-sm px-6 py-3.5 rounded-none shadow-md border border-gray-100 text-center transition-transform duration-300 group-hover:scale-105">
+                            <span class="font-bold text-xs uppercase tracking-widest text-[#222222] block">Caravaggio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Card 2 -->
+                <div onclick="filterCategory('enmarcados')" class="relative h-64 rounded-xl overflow-hidden group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                    <img src="imgs/Jean-Michel Basquiat.png" alt="Jean-Michel Basquiat" onerror="this.onerror=null; this.src='https://placehold.co/500x600/637b90/e9dfc7?text=Basquiat';" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/20 transition-opacity group-hover:bg-black/30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <div class="bg-white/95 backdrop-blur-sm px-6 py-3.5 rounded-none shadow-md border border-gray-100 text-center transition-transform duration-300 group-hover:scale-105">
+                            <span class="font-bold text-xs uppercase tracking-widest text-[#222222] block">Jean-Michel Basquiat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Card 3 -->
+                <div onclick="filterCategory('fotomurales')" class="relative h-64 rounded-xl overflow-hidden group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                    <img src="imgs/Edvard Munch.png" alt="Edvard Munch" onerror="this.onerror=null; this.src='https://placehold.co/500x600/4a5e70/e9dfc7?text=Edvard+Munch';" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/20 transition-opacity group-hover:bg-black/30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <div class="bg-white/95 backdrop-blur-sm px-6 py-3.5 rounded-none shadow-md border border-gray-100 text-center transition-transform duration-300 group-hover:scale-105">
+                            <span class="font-bold text-xs uppercase tracking-widest text-[#222222] block">Edvard Munch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Card 4 -->
+                <div onclick="filterCategory('acrilicos')" class="relative h-64 rounded-xl overflow-hidden group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                    <img src="https://placehold.co/500x600/222222/e9dfc7?text=Fotograf%C3%ADa+Prints" alt="Photography Prints" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/20 transition-opacity group-hover:bg-black/30"></div>
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <div class="bg-white/95 backdrop-blur-sm px-6 py-3.5 rounded-none shadow-md border border-gray-100 text-center transition-transform duration-300 group-hover:scale-105">
+                            <span class="font-bold text-xs uppercase tracking-widest text-[#222222] block">ORIGINALES</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers & Promo Banner Row -->
+    <section id="bestsellers" class="py-12 bg-[#f9f6f0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-8">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-widest uppercase text-[#222222]">BEST SELLERS</h2>
+                <div class="w-12 h-0.5 bg-[#637b90] mx-auto mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Best Sellers Mini Gallery Slider Grid -->
+                <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs uppercase font-bold text-gray-400 tracking-wider">Favoritos de la temporada</span>
+                        <div class="flex gap-2">
+                            <button onclick="scrollBestsellers(-1)" class="w-8 h-8 rounded-full border border-gray-200 text-gray-600 hover:bg-[#637b90] hover:text-white transition-all flex items-center justify-center" aria-label="Anterior favorito">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button onclick="scrollBestsellers(1)" class="w-8 h-8 rounded-full border border-gray-200 text-gray-600 hover:bg-[#637b90] hover:text-white transition-all flex items-center justify-center" aria-label="Siguiente favorito">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Scrollable Container -->
+                    <div id="bestsellers-scroll" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth py-2">
+                        <!-- Item 1 -->
+                        <div class="min-w-[170px] sm:min-w-[190px] bg-[#f9f6f0] p-3 rounded-xl text-center group cursor-pointer" onclick="openProductModal(1)">
+                            <div class="aspect-[3/4] bg-white rounded-lg overflow-hidden mb-3 border border-gray-200/60 shadow-sm">
+                                <img src="https://placehold.co/300x400/637b90/e9dfc7?text=Noche+Estrellada" alt="Noche Estrellada" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            </div>
+                            <h4 class="text-xs font-semibold text-[#222222] truncate">Abstract Expression</h4>
+                            <p class="text-xs text-[#637b90] font-bold mt-1">$760 MXN</p>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="min-w-[170px] sm:min-w-[190px] bg-[#f9f6f0] p-3 rounded-xl text-center group cursor-pointer" onclick="openProductModal(3)">
+                            <div class="aspect-[3/4] bg-white rounded-lg overflow-hidden mb-3 border border-gray-200/60 shadow-sm">
+                                <img src="https://placehold.co/300x400/e9dfc7/222222?text=Minimalist+Line" alt="Minimalist Line" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            </div>
+                            <h4 class="text-xs font-semibold text-[#222222] truncate">Minimalist Line Art</h4>
+                            <p class="text-xs text-[#637b90] font-bold mt-1">$520 MXN</p>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="min-w-[170px] sm:min-w-[190px] bg-[#f9f6f0] p-3 rounded-xl text-center group cursor-pointer" onclick="openProductModal(4)">
+                            <div class="aspect-[3/4] bg-white rounded-lg overflow-hidden mb-3 border border-gray-200/60 shadow-sm">
+                                <img src="https://placehold.co/300x400/d4c5a9/222222?text=Aura+Balance" alt="Aura Balance" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            </div>
+                            <h4 class="text-xs font-semibold text-[#222222] truncate">Abstract Forms</h4>
+                            <p class="text-xs text-[#637b90] font-bold mt-1">$890 MXN</p>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="min-w-[170px] sm:min-w-[190px] bg-[#f9f6f0] p-3 rounded-xl text-center group cursor-pointer" onclick="openProductModal(8)">
+                            <div class="aspect-[3/4] bg-white rounded-lg overflow-hidden mb-3 border border-gray-200/60 shadow-sm">
+                                <img src="https://placehold.co/300x400/4a5e70/e9dfc7?text=Gran+Ola" alt="Gran Ola" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            </div>
+                            <h4 class="text-xs font-semibold text-[#222222] truncate">Nature & Landscape</h4>
+                            <p class="text-xs text-[#637b90] font-bold mt-1">$950 MXN</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo Banner Card -->
+                <div class="lg:col-span-4 bg-[#e9dfc7]/50 rounded-2xl p-8 border border-[#637b90]/20 flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-[#637b90]/10 rounded-full blur-2xl"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#637b90] mb-2">BENEFICIO EXCLUSIVO</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#222222] leading-tight mb-3">
+                        ENVÍO GRATIS <br><span class="text-base font-normal text-gray-700">EN PEDIDOS SOBRE $500 MXN</span>
+                    </h3>
+                    <p class="text-xs text-gray-600 max-w-xs mb-6">
+                        Empaque de protección premium para asegurar que cada pieza llegue en perfectas condiciones a tu puerta.
+                    </p>
+                    <a href="#galeria" class="bg-[#222222] hover:bg-[#637b90] text-white text-xs uppercase font-bold tracking-widest px-6 py-3 rounded-full transition-all">
+                        COMPRA AHORA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dynamic Product Gallery Section -->
+    <section id="galeria" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b border-gray-100 pb-6">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-[#637b90] font-bold block">CURADURÍA COMPLETA</span>
+                    <h2 class="font-serif text-3xl font-bold text-[#222222] mt-1">Explora Nuestra Colección</h2>
+                </div>
+                
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+                    <button onclick="filterCategory('all')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#222222] text-white transition-all shadow-sm">Todos</button>
+                    <button onclick="filterCategory('mas-vendidos')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Más Vendidos</button>
+                    <button onclick="filterCategory('canvas')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Canvas</button>
+                    <button onclick="filterCategory('enmarcados')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Enmarcados</button>
+                    <button onclick="filterCategory('acrilicos')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Acrílicos Neón</button>
+                    <button onclick="filterCategory('playeras')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Playeras</button>
+                    <button onclick="filterCategory('wallpaper')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Wallpaper</button>
+                    <button onclick="filterCategory('fotomurales')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gray-100 text-[#222222] hover:bg-[#637b90] hover:text-white transition-all">Fotomurales</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Javascript populated -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="no-products" class="hidden text-center py-16">
+                <i class="fa-solid fa-palette text-4xl text-[#637b90] mb-3"></i>
+                <h3 class="font-serif text-xl font-bold text-[#222222]">No encontramos coincidencias</h3>
+                <p class="text-xs text-gray-500 mt-1">Intenta con otros términos o visualiza toda la colección.</p>
+                <button onclick="filterCategory('all')" class="mt-4 bg-[#222222] text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase">Ver toda la galería</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Quick View Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-gray-100 grid grid-cols-1 md:grid-cols-2 relative transform transition-transform duration-300 scale-95 opacity-0" id="modal-content-wrapper">
+            
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#f9f6f0] text-[#222222] flex items-center justify-center hover:bg-[#637b90] hover:text-white transition-all shadow-sm" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+
+            <div class="relative bg-[#f9f6f0] h-72 md:h-full min-h-[350px]">
+                <img id="modal-img" src="" alt="Detalle" class="w-full h-full object-cover">
+                <span id="modal-tag" class="absolute top-4 left-4 bg-[#637b90] text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-semibold"></span>
+            </div>
+
+            <div class="p-8 flex flex-col justify-between space-y-6">
+                <div>
+                    <span id="modal-artist" class="text-[11px] uppercase tracking-widest text-[#637b90] font-bold"></span>
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold text-[#222222] mt-1"></h3>
+                    <div class="text-xl font-bold text-[#637b90] mt-2" id="modal-price"></div>
+                    <p id="modal-desc" class="text-xs text-gray-600 mt-4 leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-center gap-3 text-xs text-gray-500">
+                        <i class="fa-solid fa-shield-halved text-[#637b90]"></i>
+                        <span>Certificado de autenticidad & garantía</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-gray-500">
+                        <i class="fa-solid fa-truck text-[#637b90]"></i>
+                        <span>Envío gratis en compras mayores a $500</span>
+                    </div>
+                    <button onclick="addToCartFromModal()" class="w-full bg-[#222222] hover:bg-[#637b90] text-white font-semibold py-3.5 rounded-full shadow-md transition-all text-xs uppercase tracking-widest">
+                        AGREGAR AL CARRITO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden justify-end">
+        <div class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <h3 class="font-serif text-xl font-bold text-[#222222]">Tu Carrito</h3>
+                <button onclick="closeCartDrawer()" class="text-gray-500 hover:text-black p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="cart-items-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 my-4"></div>
+            <div class="pt-4 border-t border-gray-100 space-y-4">
+                <div class="flex justify-between text-sm font-bold">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal-display">$ 0.00</span>
+                </div>
+                <button onclick="showToast('Procesando tu pedido...'); closeCartDrawer();" class="w-full bg-[#222222] hover:bg-[#637b90] text-white text-xs font-bold uppercase tracking-widest py-3.5 rounded-full transition-all">
+                    Finalizar Compra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-[#222222] text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 border border-gray-700">
+        <i class="fa-solid fa-circle-check text-[#e9dfc7] text-base"></i>
+        <span id="toast-message" class="text-xs font-medium">Notificación</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#222222] text-white pt-16 pb-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-[#e9dfc7] text-[#222222] flex items-center justify-center font-serif font-bold text-base">
+                            D
+                        </div>
+                        <span class="font-serif text-xl font-bold tracking-wider">DECOGALERÍA</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Curamos, producimos y desarrollamos propuestas que combinan diseño, tendencia y sensibilidad artística.
+                    </p>
+                    <div class="space-y-2 text-xs text-gray-300 pt-2">
+                        <p><i class="fa-solid fa-phone text-[#637b90] mr-2"></i>+52 55 8869 5782</p>
+                        <p><i class="fa-solid fa-envelope text-[#637b90] mr-2"></i>decogaleria.ml@gmail.com</p>
+                        <p><i class="fa-solid fa-location-dot text-[#637b90] mr-2"></i>Sur 110, #63 Álvaro Obregón CP 01150, CDMX</p>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Navegación</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-medium">
+                        <li><a href="#esfera-cromatica" class="hover:text-white transition-colors">Guía Cromática 3D</a></li>
+                        <li><a href="#galeria" onclick="filterCategory('canvas')" class="hover:text-white transition-colors">Canvas</a></li>
+                        <li><a href="#galeria" onclick="filterCategory('enmarcados')" class="hover:text-white transition-colors">Cuadros Enmarcados</a></li>
+                        <li><a href="#galeria" onclick="filterCategory('acrilicos')" class="hover:text-white transition-colors">Acrílicos Neón</a></li>
+                        <li><a href="#galeria" onclick="filterCategory('playeras')" class="hover:text-white transition-colors">Playeras</a></li>
+                        <li><a href="#galeria" onclick="filterCategory('wallpaper')" class="hover:text-white transition-colors">Wallpaper & Fotomurales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Legal</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-medium">
+                        <li><a href="#" onclick="event.preventDefault(); showToast('Aviso de privacidad')" class="hover:text-white transition-colors">Aviso de Privacidad</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showToast('Términos de servicio')" class="hover:text-white transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showToast('Información legal')" class="hover:text-white transition-colors">Legal</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showToast('Política de devolución')" class="hover:text-white transition-colors">Política de Devolución</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Newsletter</h4>
+                    <p class="text-xs text-gray-400">Recibe novedades de lanzamientos y promociones exclusivas.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-2">
+                        <input type="email" id="newsletter-email" required placeholder="Tu correo electrónico..." class="w-full bg-[#111111] border border-gray-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#637b90]">
+                        <button type="submit" class="w-full bg-[#637b90] hover:bg-[#4a5e70] text-white text-xs uppercase font-bold py-2.5 rounded-xl transition-all">
+                            Suscribirme
+                        </button>
+                    </form>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-instagram text-xs"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-tiktok text-xs"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-youtube text-xs"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-800 text-center text-[11px] text-gray-500">
+                <p>&copy; 2026 Decogalería. Todos los derechos reservados. Diseñado para elevar espacios con arte y estilo.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script-index2.js"></script>
+
+
+
+</body>
+</html>

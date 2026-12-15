@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decogalería · Sobre nosotros</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/sobre-nosotros.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cloud: '#e9dfc7',
+                        cloudLight: '#f9f6f0',
+                        bluestone: '#637b90',
+                        bluestoneDark: '#4a5e70',
+                        charcoal: '#222222'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-[#637b90] selection:text-white bg-white text-[#222222]">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#222222] text-[#e9dfc7] text-xs py-2 px-4 text-center tracking-widest uppercase font-medium">
+        <span>✨ Envío gratis a todo México en pedidos superiores a $1,500 MXN | Diseña tu espacio con propósito</span>
+    </div>
+
+   <!-- Header & Navigation (Espacialmente idéntico al diseño de tu compañera) -->
+    <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-[#222222] p-2 focus:outline-none" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="index2.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-[#e9dfc7]/40 border border-[#637b90]/20">
+                    <!-- logo -->
+                    <img src="imgs/logo azul.png" alt="Logo Decogalería" class="w-full h-full object-contain p-1" onerror="this.onerror=null; this.src='https://placehold.co/100x100/637b90/e9dfc7?text=Aura';">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-[#222222]">Decogalería</span>
+                    <span class="text-[8px] uppercase tracking-[0.3em] text-[#637b90] font-semibold -mt-1">Arte & Decoración</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation (Mantiene exactamente space-x-7 y los mismos items de tu compañera) -->
+            <nav class="hidden lg:flex items-center space-x-7 text-xs font-semibold tracking-wider uppercase text-[#222222]">
+                
+                <!-- Dropdown: Decoración Personalizada -->
+                <div class="relative group py-4">
+                    <button class="flex items-center gap-1.5 hover:text-[#637b90] transition-colors">
+                        <span>Decoración personalizada</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-300 group-hover:rotate-180 text-[#637b90]"></i>
+                    </button>
+                    <!-- Submenu con links reales y Sobre Nosotros donde lo puso tu compañera -->
+                    <div class="absolute top-full left-0 w-64 bg-white border border-gray-100 rounded-2xl shadow-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 normal-case tracking-normal">
+                        <a href="canvas.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Canvas Personalizado</a>
+                        <a href="acrilicos.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Acrílicos Neón</a>
+                        <a href="enmarcados.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Cuadros con Marco de Madera</a>
+                        <a href="playeras.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Playeras Artísticas</a>
+                        <a href="sobre nosotros.html" class="block px-5 py-2.5 hover:bg-[#e9dfc7]/40 text-sm font-medium text-[#222222] hover:text-[#637b90] transition-colors">Sobre Nosotros</a>
+                    </div>
+                </div>
+
+                <!-- LINKS PRINCIPALES DEL MENÚ -->
+                <a href="galeria.html" class="hover:text-[#637b90] transition-colors">Más vendidos</a>
+                <a href="canvas.html" class="hover:text-[#637b90] transition-colors">Canvas</a>
+                <a href="enmarcados.html" class="hover:text-[#637b90] transition-colors">Cuadros enmarcados</a>
+                <a href="acrilicos.html" class="hover:text-[#637b90] transition-colors">Acrílicos luz neón</a>
+                <a href="playeras.html" class="hover:text-[#637b90] transition-colors">Playeras</a>
+                <a href="wallpaper.html" class="hover:text-[#637b90] transition-colors">Wallpaper</a>
+                <a href="fotomurales.html" class="hover:text-[#637b90] transition-colors">Fotomurales</a>
+            </nav>
+
+            <!-- Action Icons -->
+            <div class="flex items-center space-x-3 text-[#222222]">
+                <button id="search-toggle-btn" onclick="toggleSearch()" class="hover:text-[#637b90] p-2 transition-colors" aria-label="Buscar productos">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+                <button onclick="alert('Lista de deseos vacía')" class="hover:text-[#637b90] p-2 transition-colors hidden sm:block" aria-label="Favoritos">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                </button>
+                <button onclick="openCartDrawer()" class="relative hover:text-[#637b90] p-2 transition-colors" aria-label="Carrito">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute top-1 right-1 w-4 h-4 bg-[#637b90] text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar Drawer -->
+        <div id="search-container" class="hidden bg-white border-t border-gray-100 px-4 py-4 shadow-md transition-all duration-300">
+            <div class="max-w-3xl mx-auto flex items-center bg-[#f9f6f0] rounded-full border border-gray-200 px-4 py-2">
+                <i class="fa-solid fa-magnifying-glass text-[#637b90] mr-3"></i>
+                <input type="text" id="product-search-input" oninput="if(typeof searchProductsByText === 'function') searchProductsByText(this.value)" placeholder="Busca por arte, estilo, técnica o producto..." class="w-full bg-transparent text-sm focus:outline-none text-[#222222]">
+                <button onclick="toggleSearch()" class="text-xs font-bold text-[#637b90] uppercase hover:text-[#222222] px-3 py-1">Cerrar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="absolute left-0 top-0 bottom-0 w-4/5 max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
+                    <span class="font-serif text-2xl font-bold text-[#222222]">Decogalería</span>
+                    <button id="mobile-menu-close" onclick="toggleMobileMenu()" class="text-[#222222] p-2 text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="flex flex-col space-y-4 text-xs font-semibold uppercase tracking-wider text-[#222222]">
+                    <div>
+                        <button onclick="toggleMobileSubmenu()" class="flex items-center justify-between w-full py-2 hover:text-[#637b90]">
+                            <span>Decoración personalizada</span>
+                            <i id="mobile-submenu-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 text-[#637b90]"></i>
+                        </button>
+                        <div id="mobile-submenu" class="hidden pl-4 mt-2 flex flex-col space-y-2 text-xs font-normal normal-case text-gray-600">
+                            <a href="index2.html#galeria" class="py-1 hover:text-[#637b90]">Canvas Personalizado</a>
+                            <a href="index2.html#galeria" class="py-1 hover:text-[#637b90]">Acrílicos Neón</a>
+                            <a href="index2.html#galeria" class="py-1 hover:text-[#637b90]">Cuadro con Marcos de Madera</a>
+                            <a href="index2.html#galeria" class="py-1 hover:text-[#637b90]">Playeras Artísticas</a>
+                        </div>
+                    </div>
+                    <a href="index2.html" class="py-2 hover:text-[#637b90]">Inicio</a>
+                    <a href="galería.html" class="py-2 hover:text-[#637b90]">Más vendidos</a>
+                    <a href="index2.html#galeria" class="py-2 hover:text-[#637b90]">Canvas</a>
+                    <a href="index2.html#galeria" class="py-2 hover:text-[#637b90]">Cuadros enmarcados</a>
+                    <a href="index2.html#galeria" class="py-2 hover:text-[#637b90]">Acrílicos luz neón</a>
+                    <a href="index2.html#galeria" class="py-2 hover:text-[#637b90]">Playeras</a>
+                    <a href="index2.html#galeria" class="py-2 hover:text-[#637b90]">Wallpaper & Fotomurales</a>
+                    <a href="sobre nosotros.html" class="py-2 text-[#637b90] font-bold">Sobre Nosotros</a>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-gray-100 text-center text-xs text-gray-500">
+                <p>Construyendo atmósferas con carácter.</p>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- ========== SOBRE NOSOTROS ========== -->
+        <section class="about-section bg-[#f9f6f0] py-16 lg:py-24 border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block bg-[#637b90] text-white text-[10px] uppercase tracking-[0.25em] px-4 py-1.5 rounded-full font-bold mb-3 shadow-sm">
+                        NUESTRA ESENCIA
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#222222] leading-tight">
+                        Sobre nosotros
+                    </h2>
+                </div>
+
+                <div class="about-grid grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- Historia -->
+                    <div class="about-text lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-gray-100 space-y-5 text-gray-600 leading-relaxed text-sm sm:text-base">
+                        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#222222] leading-tight mb-4">
+                            Decogalería
+                        </h1>
+                        <!-- COMPAÑERAS: Pueden ajustar el texto de historia aquí -->
+                        <p>
+                            <strong class="text-[#222222]">Decogalería</strong> es una empresa mexicana apasionada por transformar espacios a través del arte impreso en canvas. Nacimos con la idea de acercar piezas decorativas únicas a hogares, oficinas y espacios comerciales, combinando diseño, calidad y calidez humana.
+                        </p>
+                        <p>
+                            Seleccionamos cuidadosamente cada obra y utilizamos materiales de alta durabilidad para que tus paredes cuenten historias que inspiren día a día. Nuestro equipo creativo trabaja de la mano con artistas y tendencias globales para ofrecerte colecciones originales y personalizadas.
+                        </p>
+                        <p>
+                            Creemos que la decoración no es un lujo, sino una forma de expresión. Por eso, cada canvas que producimos está pensado para reflejar tu personalidad, tu cultura y los momentos que valoras.
+                        </p>
+                    </div>
+
+                    <!-- Misión y Visión -->
+                    <div class="mission-vision lg:col-span-5 space-y-6">
+                        <div class="mv-item bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:border-[#637b90]/40 transition-all">
+                            <h3 class="font-serif text-xl font-bold text-[#222222] mb-3 flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-[#e9dfc7]/60 text-[#637b90] flex items-center justify-center text-base">
+                                    <i class="fas fa-bullseye"></i>
+                                </span>
+                                Misión
+                            </h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Empresa mexicana dedicada a diseñar experiencias decorativas que reflejan personalidad, cultura y tendencias, para ambientes que inspiran cada día.
+                            </p>
+                        </div>
+
+                        <div class="mv-item bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:border-[#637b90]/40 transition-all">
+                            <h3 class="font-serif text-xl font-bold text-[#222222] mb-3 flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-[#e9dfc7]/60 text-[#637b90] flex items-center justify-center text-base">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                                Visión
+                            </h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Alcanzar presencia consolidada en mercados locales y regionales, llevando nuestros productos decorativos originales y personalizados a hogares, oficinas y espacios comerciales clave de México, fortaleciendo nuestra identidad de marca y fidelizando clientes existentes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== REVIEWS DE CLIENTES ========== -->
+        <section class="reviews-section py-16 lg:py-20 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-xs uppercase tracking-widest text-[#637b90] font-bold block mb-1">TESTIMONIOS</span>
+                    <h2 class="section-title font-serif text-3xl sm:text-4xl font-bold text-[#222222]">Lo que dicen nuestros clientes</h2>
+                </div>
+
+                <div class="reviews-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Review 1 -->
+                    <div class="review-card bg-[#f9f6f0] p-8 rounded-3xl border border-gray-100 flex flex-col justify-between space-y-6 shadow-xs">
+                        <div>
+                            <div class="review-stars text-amber-500 text-sm tracking-widest mb-4">★★★★★</div>
+                            <p class="review-text text-sm text-gray-600 italic leading-relaxed">
+                                “El canvas que pedí superó mis expectativas. La impresión es nítida, los colores vibrantes y el acabado se ve muy profesional. Ya tengo dos en casa y planeo pedir más.”
+                            </p>
+                        </div>
+                        <div class="review-author flex items-center gap-2.5 pt-4 border-t border-gray-200/60 text-xs font-semibold text-[#222222]">
+                            <i class="fas fa-user-circle text-lg text-[#637b90]"></i> Mariana G. · CDMX
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="review-card bg-[#f9f6f0] p-8 rounded-3xl border border-gray-100 flex flex-col justify-between space-y-6 shadow-xs">
+                        <div>
+                            <div class="review-stars text-amber-500 text-sm tracking-widest mb-4">★★★★★</div>
+                            <p class="review-text text-sm text-gray-600 italic leading-relaxed">
+                                “Compré un tríptico para mi oficina y todos me preguntan dónde lo conseguí. La atención fue excelente y el envío llegó antes de lo esperado. ¡Muy recomendados!”
+                            </p>
+                        </div>
+                        <div class="review-author flex items-center gap-2.5 pt-4 border-t border-gray-200/60 text-xs font-semibold text-[#222222]">
+                            <i class="fas fa-user-circle text-lg text-[#637b90]"></i> Ricardo L. · Guadalajara
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="review-card bg-[#f9f6f0] p-8 rounded-3xl border border-gray-100 flex flex-col justify-between space-y-6 shadow-xs">
+                        <div>
+                            <div class="review-stars text-amber-500 text-sm tracking-widest mb-4">★★★★☆</div>
+                            <p class="review-text text-sm text-gray-600 italic leading-relaxed">
+                                “Me encanta que puedas personalizar el tamaño y el estilo. La calidad del canvas es muy buena, aunque tardó un poquito más de lo que pensé. Valió la pena.”
+                            </p>
+                        </div>
+                        <div class="review-author flex items-center gap-2.5 pt-4 border-t border-gray-200/60 text-xs font-semibold text-[#222222]">
+                            <i class="fas fa-user-circle text-lg text-[#637b90]"></i> Sofía M. · Monterrey
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== GALERÍA / PROCESO ========== -->
+        <section class="gallery-section py-16 lg:py-24 bg-[#f4efe4]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs uppercase tracking-widest text-[#637b90] font-bold block mb-1">PROCESO ARTESANAL</span>
+                    <h2 class="section-title font-serif text-3xl sm:text-4xl font-bold text-[#222222]">Así creamos tu canvas</h2>
+                    <p class="gallery-intro text-sm sm:text-base text-gray-600 mt-3 leading-relaxed">
+                        Desde la selección de la imagen hasta el tensado final, cada pieza pasa por un proceso artesanal y de impresión de alta fidelidad. Conoce nuestro taller y algunos de los resultados.
+                    </p>
+                </div>
+
+                <!-- Galería de fotos (COMPAÑERAS: Pueden cambiar las rutas src por fotos propias aquí) -->
+                <div class="gallery-grid grid grid-cols-2 md:grid-cols-3 gap-6 mb-14">
+                    <div class="gallery-item aspect-square rounded-2xl overflow-hidden shadow-sm border-4 border-white group bg-white">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=600&fit=crop&auto=format" alt="Impresión de canvas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="gallery-item aspect-square rounded-2xl overflow-hidden shadow-sm border-4 border-white group bg-white">
+                        <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=600&h=600&fit=crop&auto=format" alt="Tensado de lienzo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="gallery-item aspect-square rounded-2xl overflow-hidden shadow-sm border-4 border-white group bg-white">
+                        <img src="https://images.unsplash.com/photo-1531913764164-f85c52e6e654?w=600&h=600&fit=crop&auto=format" alt="Revisión de calidad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="gallery-item aspect-square rounded-2xl overflow-hidden shadow-sm border-4 border-white group bg-white">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=600&fit=crop&auto=format" alt="Canvas terminado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="gallery-item aspect-square rounded-2xl overflow-hidden shadow-sm border-4 border-white group bg-white">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&h=600&fit=crop&auto=format" alt="Detalle de impresión" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="gallery-item aspect-square rounded-2xl overflow-hidden shadow-sm border-4 border-white group bg-white">
+                        <img src="https://images.unsplash.com/photo-1561839561-b13bcfe95249?w=600&h=600&fit=crop&auto=format" alt="Empaque y envío" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Video del proceso -->
+                <div class="video-wrapper max-w-4xl mx-auto bg-white p-4 sm:p-6 rounded-3xl shadow-md border border-gray-100">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+                        <video controls class="w-full h-full object-cover" poster="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&h=500&fit=crop&auto=format">
+                            <source src="https://cdn.pixabay.com/video/2021/08/11/84525-588094408_large.mp4" type="video/mp4">
+                            Tu navegador no soporta el elemento de video.
+                        </video>
+                    </div>
+                    <div class="video-caption text-center text-xs text-gray-500 mt-4 font-medium">
+                        <i class="fas fa-play-circle text-[#637b90] mr-1"></i> Proceso de creación: impresión, tensado y control de calidad en nuestro taller.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-[#222222] text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 border border-gray-700">
+        <i class="fa-solid fa-circle-check text-[#e9dfc7] text-base"></i>
+        <span id="toast-message" class="text-xs font-medium">Notificación</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#222222] text-white pt-16 pb-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-[#e9dfc7] text-[#222222] flex items-center justify-center font-serif font-bold text-base">
+                            D
+                        </div>
+                        <span class="font-serif text-xl font-bold tracking-wider">DECOGALERÍA</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Curamos, producimos y desarrollamos propuestas que combinan diseño, tendencia y sensibilidad artística.
+                    </p>
+                    <div class="space-y-2 text-xs text-gray-300 pt-2">
+                        <p><i class="fa-solid fa-phone text-[#637b90] mr-2"></i>+52 55 8869 5782</p>
+                        <p><i class="fa-solid fa-envelope text-[#637b90] mr-2"></i>decogaleria.ml@gmail.com</p>
+                        <p><i class="fa-solid fa-location-dot text-[#637b90] mr-2"></i>Sur 110, #63 Álvaro Obregón CP 01150, CDMX</p>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Navegación</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-medium">
+                        <li><a href="index2.html" class="hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="galería.html" class="hover:text-white transition-colors">Más Vendidos</a></li>
+                        <li><a href="index2.html#galeria" class="hover:text-white transition-colors">Canvas</a></li>
+                        <li><a href="index2.html#galeria" class="hover:text-white transition-colors">Cuadros Enmarcados</a></li>
+                        <li><a href="index2.html#galeria" class="hover:text-white transition-colors">Acrílicos Neón</a></li>
+                        <li><a href="index2.html#galeria" class="hover:text-white transition-colors">Wallpaper & Fotomurales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Legal</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-medium">
+                        <li><a href="#" onclick="showToast('Aviso de privacidad')" class="hover:text-white transition-colors">Aviso de Privacidad</a></li>
+                        <li><a href="#" onclick="showToast('Términos de servicio')" class="hover:text-white transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" onclick="showToast('Información legal')" class="hover:text-white transition-colors">Legal</a></li>
+                        <li><a href="#" onclick="showToast('Política de devolución')" class="hover:text-white transition-colors">Política de Devolución</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold mb-4 tracking-wider uppercase text-[#e9dfc7]">Newsletter</h4>
+                    <p class="text-xs text-gray-400">Recibe novedades de lanzamientos y promociones exclusivas.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-2">
+                        <input type="email" id="newsletter-email" required placeholder="Tu correo electrónico..." class="w-full bg-[#111111] border border-gray-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#637b90]">
+                        <button type="submit" class="w-full bg-[#637b90] hover:bg-[#4a5e70] text-white text-xs uppercase font-bold py-2.5 rounded-xl transition-all">
+                            Suscribirme
+                        </button>
+                    </form>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-instagram text-xs"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-tiktok text-xs"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#637b90] hover:text-white transition-all"><i class="fa-brands fa-youtube text-xs"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-gray-800 text-center text-[11px] text-gray-500">
+                <p>&copy; 2026 Decogalería. Todos los derechos reservados. Diseñado para elevar espacios con arte y estilo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script integrado para menú móvil, buscador y notificaciones -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleMobileSubmenu() {
+            const sub = document.getElementById('mobile-submenu');
+            const icon = document.getElementById('mobile-submenu-icon');
+            sub.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function toggleSearch() {
+            const sc = document.getElementById('search-container');
+            sc.classList.toggle('hidden');
+            if (!sc.classList.contains('hidden')) {
+                document.getElementById('product-search-input').focus();
+            }
+        }
+
+        function handleNewsletter(event) {
+            event.preventDefault();
+            document.getElementById('newsletter-email').value = '';
+            showToast('¡Gracias por suscribirte a nuestro newsletter!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

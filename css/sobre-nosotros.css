@@ -1,0 +1,352 @@
+ ::selection {
+            background-color: #637b90;
+            color: #ffffff;
+        }
+        body {
+            background-color: #ffffff;
+            color: #222222;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+    }
+
+   
+
+    /* HEADER */
+    .main-header {
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #f0eae5;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      color: #3b2e2a;
+    }
+
+    .logo i {
+      color: #b88b6b;
+      font-size: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4f3f38;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #b88b6b;
+      border-bottom-color: #b88b6b;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1.2rem;
+      color: #5e4b42;
+    }
+
+    .header-icons i {
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .header-icons i:hover {
+      color: #b88b6b;
+    }
+
+    
+
+    /* ===== CONTENIDO PRINCIPAL ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 5%;
+      flex: 1;
+    }
+
+    /* Sección "Sobre nosotros" */
+    .about-section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #2e2a28;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background-color: #b88b6b;
+      border-radius: 3px;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: #4f3f38;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .mission-vision {
+      flex: 1.2;
+      min-width: 260px;
+      background: #ffffff;
+      padding: 1.8rem 2rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f0eae5;
+    }
+
+    .mv-item {
+      margin-bottom: 1.8rem;
+    }
+
+    .mv-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .mv-item h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #b88b6b;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mv-item p {
+      color: #4f3f38;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* ===== SECCIÓN REVIEWS ===== */
+    .reviews-section {
+      margin-bottom: 4rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 1.8rem 1.5rem;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+      border: 1px solid #f0eae5;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(184, 139, 107, 0.08);
+    }
+
+    .review-stars {
+      color: #e6b17c;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.98rem;
+      color: #4f3f38;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: #2e2a28;
+    }
+
+    .review-author i {
+      color: #b88b6b;
+      font-size: 1.2rem;
+    }
+
+    /* ===== GALERÍA / PROCESO ===== */
+    .gallery-section {
+      margin-bottom: 2rem;
+    }
+
+    .gallery-intro {
+      font-size: 1.05rem;
+      color: #4f3f38;
+      margin-bottom: 1.8rem;
+      max-width: 700px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s;
+      aspect-ratio: 1 / 1;
+      background: #f3eee9;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Video */
+    .video-wrapper {
+      margin-top: 2rem;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      background: #1e1b19;
+      max-width: 900px;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-caption {
+      padding: 0.8rem 1.5rem;
+      background: #2e2a28;
+      color: #d9cfc7;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-caption i {
+      color: #b88b6b;
+    }
+
+    /* Utilidades */
+    .text-accent {
+      color: #b88b6b;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .about-grid {
+        flex-direction: column;
+      }
+
+      .section-title {
+        font-size: 1.9rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-icons {
+        align-self: flex-end;
+      }
+
+      .review-card {
+        padding: 1.4rem;
+      }
+    }
